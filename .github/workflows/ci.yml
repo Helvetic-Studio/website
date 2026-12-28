@@ -33,7 +33,7 @@ jobs:
           fetch-depth: 0
 
       - name: Set up Vite+
-        uses: voidzero-dev/setup-vp@3754dd7dbdb32bd8f6d28b6043de13ad3a75f21f # v1.21.1
+        uses: voidzero-dev/setup-vp@f73b5bad028718b08aaee25279c97aecd73644b3 # v1.23.2
         with:
           cache: true
           node-version-file: package.json
@@ -75,7 +75,7 @@ jobs:
 
       - name: Report coverage
         if: ${{ !cancelled() && steps.unit-tests.conclusion != 'skipped' }}
-        uses: davelosert/vitest-coverage-report-action@c4bbc33a89b7ace0e63d35f1f7d4bcee31155a73 # v2.13.0
+        uses: davelosert/vitest-coverage-report-action@74c2d9210b4fc44c84d8213f61d7ec99837b7aa0 # v2.13.2
         with:
           vite-config-path: vite.config.ts
           file-coverage-mode: all
@@ -131,7 +131,7 @@ jobs:
     timeout-minutes: 5
     steps:
       - name: Review dependency changes
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
         with:
           comment-summary-in-pr: never
           fail-on-scopes: runtime, development
