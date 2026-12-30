@@ -123,6 +123,12 @@ const DEFAULT_CALENDAR_COMPONENTS: DayPickerComponents = {
   WeekNumber: CalendarWeekNumber,
 };
 
+// React Compiler skips a component that holds a String.raw with a backslash.
+const RTL_CHEVRONS = [
+  String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
+  String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
+];
+
 const Calendar = ({
   className,
   classNames,
@@ -148,8 +154,7 @@ const Calendar = ({
         showOutsideDays={showOutsideDays}
         className={cn(
           "group/calendar bg-background p-2 [--cell-size:--spacing(7)] in-data-[slot=card-content]:bg-transparent in-data-[slot=popover-content]:bg-transparent",
-          String.raw`rtl:**:[.rdp-button\_next>svg]:rotate-180`,
-          String.raw`rtl:**:[.rdp-button\_previous>svg]:rotate-180`,
+          RTL_CHEVRONS,
           className
         )}
         captionLayout={captionLayout}
